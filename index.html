@@ -16,6 +16,7 @@
 <path fill="#ffce47" d="M39 192v-30q0-13 13-13h153v43"/><path fill="#16453e" d="M43 171v-10q0-7 8-7h14v17zm30-17h14v30H73zm19 0h22v17H92zm26 0h22v17h-22zm27 0h14v30h-14zm19 0h22v17h-22zm26 0h15v17h-15z"/><path stroke="#fff0bd" stroke-width="4" d="M42 180h8m8 0h7"/><path stroke="#173d35" stroke-width="8" d="M32 195h173"/><path stroke="#bce0c0" stroke-width="2" d="M23 200h182"/>
 </svg><small id=unit></small><h2 id=topicName></h2><p id=estimate></p><button id=launch onclick="go(5)">Начать урок →</button></article>
 <article><header><b>Цель на сегодня</b><span id=target></span></header><progress id=daily></progress><small id=streak></small></article>
+<button id="shareBot" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#e1efe8;border-color:#bdd9cc;color:#104c40;padding:13px"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M22 2 2 10l8 3 3 9 9-20ZM10 13 22 2"/></svg>Поделиться с друзьями</button>
 <h2>Быстрый старт</h2>
 <button class=tile onclick="go(3)"><span>›</span><b>01</b> Собери предложение<small>Тренировка порядка слов</small></button>
 <button class=tile onclick="go(1)"><span>›</span><b>02</b> Грамматика<small>48 тем с таблицами и упражнениями</small></button>
@@ -140,6 +141,13 @@ $('reveal').onclick=()=>{$('result').textContent=currentWord[0]}
 renderWords()
 
 const tg=window.Telegram?.WebApp,localKey='dt.progress.2'
+$('shareBot').onclick=()=>{
+ const link='https://t.me/share/url?url='+encodeURIComponent('https://t.me/MeinDeutschTrainerBot')+'&text='+encodeURIComponent('🇩🇪 Давай учить немецкий вместе! Открой бота и нажми «Начать обучение».')
+ if(tg?.initData && tg.openTelegramLink && tg.isVersionAtLeast('6.1')){
+   try{tg.openTelegramLink(link);return}catch{}
+ }
+ window.open(link,'_blank','noopener,noreferrer')
+}
 let progressData={},screenId=0
 try{progressData=JSON.parse(localStorage.getItem(localKey)||'{}')}catch{}
 let pd=progressData
