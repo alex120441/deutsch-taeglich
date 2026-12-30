@@ -1,0 +1,6 @@
+Deutsch täglich — лексическая база words.json и её копии в HTML.
+Данные распространяются по CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Переводы — WikDict, участники Wiktionary, https://www.wikdict.com/ и https://download.wikdict.com/dictionaries/sqlite/2/de-ru.sqlite3
+Частотность — Hermit Dave, FrequencyWords, OpenSubtitles 2018 (OPUS), https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/de/de_50k.txt
+Род и формы множественного числа — German Nouns, gambolputty и участники Wiktionary, https://github.com/gambolputty/german-nouns
+Изменения — отбор, объединение, сокращение вариантов перевода, ручные правки, добавление базовых слов и примеров, учебная группировка. Частотность по субтитрам, уровни приблизительные. Авторы источников не участвовали в оценке проекта.
