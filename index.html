@@ -142,7 +142,7 @@ renderWords()
 
 const tg=window.Telegram?.WebApp,localKey='dt.progress.2'
 $('shareBot').onclick=()=>{
- const link='https://t.me/share/url?url='+encodeURIComponent('https://t.me/MeinDeutschTrainerBot')+'&text='+encodeURIComponent('🇩🇪 Давай учить немецкий вместе! Открой бота и нажми «Начать обучение».')
+ const link='https://t.me/share/url?url='+encodeURIComponent('https://t.me/MeinDeutschTrainerBot?startapp')+'&text='+encodeURIComponent('🇩🇪 Давай учить немецкий вместе! Открой приложение в Telegram.')
  if(tg?.initData && tg.openTelegramLink && tg.isVersionAtLeast('6.1')){
    try{tg.openTelegramLink(link);return}catch{}
  }
